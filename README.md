@@ -21,9 +21,16 @@ tracking of the asynchronous update, and full post-write verification.
 > **Part of an Azure governance suite.** The [suite overview](https://github.com/kevo099/azure-enterprise-policy-baseline/blob/main/docs/SUITE.md)
 > lists every component, which tool to use when, and the live-test evidence.
 
-> **Runtime notice:** Microsoft ends support for PowerShell 7.4 on 2026-11-10, and Azure Automation follows that
-> lifecycle. PowerShell 7.6 runtime environments are generally available. The fixture and helpers below still
-> create and link a 7.4 runtime; see [docs/validation.md](docs/validation.md) for the 7.6 compatibility result.
+> **Runtime notice:** Microsoft support for PowerShell 7.4
+> [ended on 2026-11-10](https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle).
+> Under Azure Automation's
+> [retirement policy](https://learn.microsoft.com/azure/automation/automation-runtime-retirement-policy), runbooks on a
+> retired runtime can still be created and run, but they get no security updates and may be limited to fewer
+> instances. PowerShell 7.6 runtime environments are generally available, and 7.6 is supported until 2028-11-14. The
+> fixture and publish helper in this repository still create and link a 7.4 runtime. **The move to 7.6 is not
+> released yet:** one read-only audit
+> [completed on 7.6](docs/validation.md#11--health-check-and-powershell-76-compatibility-2026-10-19) on 2026-10-19,
+> and no write is recorded on 7.6.
 
 ## Start here
 
@@ -138,7 +145,7 @@ intentionally excluded.
   The role helpers also require Linux `/proc/sys/kernel/random/uuid`; native macOS is not supported.
 - Azure CLI 2.75.0 or newer with the experimental `automation` extension pinned
   to the qualified version `1.0.0b2`.
-- Bicep CLI and local PowerShell 7.4 for validation. The Bicep fixture creates the separate
+- Bicep CLI and local PowerShell 7.6 or 7.4 for validation. The Bicep fixture creates the separate
   PowerShell 7.4 Runtime Environment in Azure Automation (no packages required).
 - A deliberate RBAC and change-approval decision before applying beyond a canary resource group.
 
@@ -388,7 +395,7 @@ hardening status.
 
 ## Local validation
 
-Run from the repository root on Linux/WSL after installing PowerShell 7.4, Python 3, `jq`, and
+Run from the repository root on Linux/WSL after installing PowerShell 7.6 or 7.4, Python 3, `jq`, and
 Azure CLI/Bicep (installation links are in walkthrough Step 0). These checks do not authenticate to
 Azure or deploy resources. Install PSScriptAnalyzer once in your local PowerShell module directory:
 

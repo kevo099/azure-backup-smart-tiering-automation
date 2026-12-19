@@ -38,7 +38,8 @@ use [Recovery and troubleshooting](#recovery-and-troubleshooting) before repeati
   tools. PowerShell below runs only the local harness; the command blocks themselves are Bash.
 - Git, Bash 4 or newer, `curl`, `jq`, Python 3, GNU coreutils (`sha256sum` and `sort -V`), Azure CLI 2.75.0 or
   newer, Bicep, and the experimental `automation` extension version `1.0.0b2`.
-- PowerShell **7.4** locally for the offline harness. This is separate from the Azure Automation
+- PowerShell **7.6** or **7.4** locally for the offline harness. Microsoft support for 7.4 ended on
+  2026-11-10, so choose 7.6 for a new installation. This is separate from the Azure Automation
   `PowerShell74` runtime, which the fixture creates for you. No local Az modules are required.
 - A commercial Azure subscription with permission to create the new resource group at subscription
   scope, for example Contributor at that scope. Contributor only on an existing group cannot create
@@ -58,7 +59,9 @@ use [Recovery and troubleshooting](#recovery-and-troubleshooting) before repeati
 
 If tools are missing, first follow Microsoft's [Azure CLI installation](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux)
 and [PowerShell installation](https://learn.microsoft.com/en-us/powershell/scripting/install/install-ubuntu)
-instructions for your Linux distribution; select PowerShell 7.4. On Ubuntu/WSL, the other packages
+instructions for your Linux distribution; select the PowerShell 7.6 LTS package. The package repository
+installs the latest stable release, which can be newer than 7.6; if it is, use the direct 7.6 package
+download on the same page, because the check below accepts only 7.6 and 7.4. On Ubuntu/WSL, the other packages
 are `git`, `curl`, `jq`, `python3`, and `coreutils` (`sudo apt-get install git curl jq python3 coreutils`).
 
 Start a dedicated Bash shell so a failing check exits this walkthrough session. Keep your existing
@@ -81,7 +84,7 @@ test -r /proc/sys/kernel/random/uuid
 for tool in git curl jq python3 sha256sum sort az pwsh; do command -v "$tool"; done
 AZ_CLI_VERSION="$(az version --query '"azure-cli"' -o tsv)"
 test "$(printf '%s\n' 2.75.0 "$AZ_CLI_VERSION" | sort -V | head -1)" = "2.75.0"
-pwsh -NonInteractive -NoProfile -Command 'if ($PSVersionTable.PSVersion.Major -ne 7 -or $PSVersionTable.PSVersion.Minor -ne 4) { throw "Use PowerShell 7.4 for this harness" }; $PSVersionTable.PSVersion.ToString()'
+pwsh -NonInteractive -NoProfile -Command 'if ($PSVersionTable.PSVersion.Major -ne 7 -or $PSVersionTable.PSVersion.Minor -notin 4, 6) { throw "Use PowerShell 7.6 or 7.4 for this harness" }; $PSVersionTable.PSVersion.ToString()'
 az bicep install
 az bicep version
 az extension add --name automation --version 1.0.0b2 --upgrade --yes

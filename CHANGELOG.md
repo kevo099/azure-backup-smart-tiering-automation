@@ -9,6 +9,10 @@ regression tests, the discovery-reader and ring-role helpers, the step-by-step r
 interruption recovery, the 2026-09-06 and 2026-09-27 live records, and (this change) the suite link, the
 PowerShell 7.4 end-of-support notice, pay-as-you-go Automation account limits and the 2026-10-19 health check.
 
+Documentation on 2026-12-19: Microsoft support for PowerShell 7.4 ended on 2026-11-10, so the runtime notice now says
+that in the past tense and states that the move to a 7.6 runtime is not released yet. The walkthrough's Step 0 accepts
+local PowerShell 7.6 as well as 7.4. The CI step title no longer says that the runner ships 7.4.
+
 ## 1.1.0 — 2026-08-25
 
 Hardening release driven by an adversarial multi-model review of 1.0 (thirteen GPT-5.6 runs,
