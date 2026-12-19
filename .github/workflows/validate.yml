@@ -20,7 +20,7 @@ jobs:
       - name: Reject tenant-specific and secret public content
         run: python3 scripts/check_public_content.py
 
-      - name: Show PowerShell version (runner ships 7.4 LTS; the runbook targets the PowerShell74 runtime)
+      - name: Show the runner's PowerShell version (the runbook targets the PowerShell74 runtime)
         shell: pwsh
         run: $PSVersionTable.PSVersion.ToString()
 

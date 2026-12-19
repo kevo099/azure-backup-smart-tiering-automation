@@ -54,7 +54,8 @@ Read it before the first `Apply=true`.
 
 - PowerShell 7.4 runtime environment; no Az modules are needed (the runbook talks to ARM with
   `Invoke-WebRequest` and the Automation identity endpoint). Link the runbook to the runtime environment
-  explicitly — a Portal-created runbook may land on the legacy runtime.
+  explicitly — a Portal-created runbook may land on the legacy runtime. Microsoft support for 7.4 ended on
+  2026-11-10; a 7.6 default is not released yet.
 - `scripts/publish-runbook.sh` discovers the Automation Account's location. If you override
   `LOCATION`, it must be the account's actual region; quota-driven region changes should not leave a
   stale East US 2 publishing default.
